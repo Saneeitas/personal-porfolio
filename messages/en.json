@@ -1,74 +1,74 @@
 {
     "person": {
-        "role": "Software Engineer"
+        "role": "Software Engineer · Cloud Architect · Security Engineer"
     },
     "newsletter": {
-        "title": "Subscribe to {firstName}'s Newsletter",
-        "description": "I occasionally write about innovation, technology, and share thoughts on the intersection of emerging tech",
-        "button": "Sign up"
+        "title": "Subscribe to Code Current",
+        "description": "Backend engineering, cloud architecture, and security — written by a practitioner building systems that serve thousands across Africa.",
+        "button": "Subscribe"
     },
     "home": {
         "label": "Home",
-        "title": "{name}'s Portfolio",
-        "description": "Portfolio website showcasing my work as a {role}",
-        "headline": "Design engineer and builder",
-        "subline": "I'm Muhammad, a design engineer at FLY, where I craft intuitive user experiences. After hours, I build my own projects."
+        "title": "{name} — Software Engineer & Cloud Architect",
+        "description": "Software Engineer, Cloud Architect, and Security Engineer. Co-Founder & CTO at YARE. Building scalable systems and secure infrastructure across Africa.",
+        "headline": "Secure by Design. Scalable by Nature.",
+        "subline": "I'm Muhammad — Software Engineer, Cloud Architect, and Co-Founder & CTO at YARE. I build backend systems, cloud infrastructure, and AI-powered platforms that serve 22,000+ users across Africa."
     },
     "about": {
         "label": "About",
         "title": "About me",
-        "description": "Meet {name}, {role} from {location}",
+        "description": "Meet {name}, {role} from Kano, Nigeria",
         "intro": {
             "title": "Introduction",
-            "description": "Selene is a Jakarta-based design engineer with a passion for transforming complex challenges into simple, elegant design solutions. Her work spans digital interfaces, interactive experiences, and the convergence of design and technology."
+            "description": "Software Engineer, Cloud Architect, and Security Engineer based in Kano, Nigeria. I build the systems that don't make headlines — the backend infrastructure, cloud pipelines, and security layers that make products fast, reliable, and trustworthy at scale."
         },
         "work": {
             "title": "Work Experience",
             "experiences": {
-                "FLY": {
-                    "timeframe": "2022 - Present",
-                    "role": "Senior Design Engineer",
-                    "achievements": "Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user engagement and 30% faster load times.;Spearheaded the integration of AI tools into design workflows, enabling designers to iterate 50% faster."
+                "YARE": {
+                    "timeframe": "Sept 2025 - Present",
+                    "role": "Co-Founder, CTO & Software Architect",
+                    "achievements": "Leading engineering, cloud infrastructure, and technical strategy for an AI-powered multilingual content platform.;Architecting systems enabling creators, translators, and voice artists to collaborate at scale across African languages."
                 },
-                "Creativ3": {
-                    "timeframe": "2018 - 2022",
-                    "role": "Lead Designer",
-                    "achievements": "Developed a design system that unified the brand across multiple platforms, improving design consistency by 40%.;Led a cross-functional team to launch a new product line, contributing to a 15% increase in overall company revenue."
+                "Northino": {
+                    "timeframe": "2021 - Present",
+                    "role": "Co-Founder & CTO",
+                    "achievements": "Co-founded and led technical architecture of a large-scale e-learning platform serving 22,000+ learners.;Implemented AI-assisted language translation workflows for African language localization."
                 }
             }
         },
         "studies": {
-            "title": "Studies",
+            "title": "Education",
             "institutions": {
-                "University of Jakarta": {
-                    "description": "Studied software engineering."
+                "Iconic Open University": {
+                    "description": "MSc Cybersecurity & Digital Forensics · 2026–2027"
                 },
-                "Build the Future": {
-                    "description": "Studied online marketing and personal branding."
+                "Al-Qalam University, Katsina": {
+                    "description": "BSc Software Engineering · 2019–2023"
                 }
             }
         },
         "technical": {
-            "title": "Technical skills",
+            "title": "Technical Skills",
             "skills": {
-                "Figma": {
-                    "description": "Able to prototype in Figma with Once UI with unnatural speed."
+                "Backend": {
+                    "description": "Node.js, Express.js, Java, Spring Framework, Quarkus, RESTful API Design, Microservices."
                 },
-                "Nextjs": {
-                    "description": "Building next gen apps with Next.js + Once UI + Supabase."
+                "Cloud": {
+                    "description": "AWS, GCP, DigitalOcean, Docker, CI/CD, GitHub Actions, Infrastructure as Code."
                 }
             }
         }
     },
     "blog": {
         "label": "Blog",
-        "title": "Writing about design and tech...",
-        "description": "Read what {name} has been up to recently"
+        "title": "Code Current — Engineering Insights",
+        "description": "Backend engineering, cloud architecture, and security — by {name}"
     },
     "work": {
         "label": "Work",
-        "title": "My projects",
-        "description": "Design and dev projects by {name}"
+        "title": "Projects & Case Studies",
+        "description": "Production systems and engineering case studies by {name}"
     },
     "gallery": {
         "label": "Gallery",

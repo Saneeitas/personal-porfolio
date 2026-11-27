@@ -1,0 +1,64 @@
+---
+title: "Why Backend Engineers Should Care About AI Integration"
+publishedAt: "2025-01-20"
+summary: "AI is no longer a frontend concern. As a backend engineer who has integrated Gemini, NLLB, and Google Translate into production systems, here's what you need to know."
+tag: "AI"
+---
+
+There's a common misconception that AI integration is a frontend or data science problem. You drop in an API call, render the result, done. In reality, the hard work happens in the backend — and backend engineers are uniquely positioned to do it well.
+
+## The Backend Is Where AI Gets Real
+
+When you integrate an LLM or ML model into a production system, the challenges are classic backend problems:
+
+- **Latency**: AI API calls are slow. You need caching, async processing, and smart batching.
+- **Reliability**: Third-party AI APIs go down. You need fallbacks and circuit breakers.
+- **Cost**: Token-based pricing scales with usage. You need to optimize prompts and cache aggressively.
+- **Validation**: AI output is non-deterministic. You need robust output validation pipelines.
+
+These are not new problems. They're the same problems we solve for any external dependency — just with higher stakes because the output is harder to predict.
+
+## What I Learned Integrating Gemini AI
+
+At Northino, we use Gemini AI to automate curriculum generation. The integration itself took a day. Making it production-ready took weeks.
+
+The key insight: **treat AI output like untrusted user input**. Always validate, always sanitize, always have a fallback.
+
+```typescript
+async function generateCurriculum(topic: string, level: string) {
+  const prompt = buildStructuredPrompt(topic, level);
+  
+  try {
+    const raw = await gemini.generateContent(prompt);
+    const parsed = JSON.parse(raw.text());
+    
+    // Validate against schema before using
+    const validated = curriculumSchema.parse(parsed);
+    return validated;
+  } catch (err) {
+    // Log for review, return safe fallback
+    await flagForHumanReview({ topic, level, error: err });
+    return getDefaultCurriculum(topic, level);
+  }
+}
+```
+
+## Caching Is Your Best Friend
+
+AI API calls are expensive — both in time and money. A Redis caching layer is non-negotiable for any production AI feature.
+
+For our translation pipeline, caching reduced costs by over 60% within the first month. The pattern is simple: hash the input, check the cache, call the API only on a miss, store the result with an appropriate TTL.
+
+## Async Processing for Heavy Workloads
+
+Don't make users wait for AI. For anything that takes more than a second, use a job queue.
+
+We use BullMQ with Redis for our curriculum generation pipeline. The user gets an immediate response ("Your curriculum is being generated"), and we process it in the background. A webhook or polling endpoint delivers the result when ready.
+
+## The Opportunity
+
+Backend engineers who understand AI integration are rare and valuable. Most AI tooling is built for data scientists, not for the engineers who have to run it in production at scale.
+
+If you're a backend engineer, now is the time to get hands-on with AI APIs. Not to become a data scientist — but to become the engineer who can actually ship AI features reliably.
+
+I write more about this intersection of backend engineering and AI in [Code Current](https://www.linkedin.com/newsletters/7316211411997650946/). Subscribe if this resonates.

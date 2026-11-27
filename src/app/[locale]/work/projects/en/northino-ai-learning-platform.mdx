@@ -1,0 +1,59 @@
+---
+title: "Northino — AI-Powered Learning Platform"
+publishedAt: "2024-06-01"
+summary: "Co-founded and engineered Northino, an AI-powered EdTech platform with real-time translation, voice transcription, and automated curriculum generation serving learners across Africa."
+images:
+  - "/images/portfolio/northino.png"
+  - "/images/portfolio/studio.png"
+team:
+  - name: "Muhammad Sani Ibrahim"
+    role: "Co-Founder & CTO"
+    avatar: "/images/avatar.png"
+    linkedIn: "https://www.linkedin.com/in/msibrahim/"
+link: "https://learning.northino.com/"
+---
+
+## Overview
+
+Northino is an AI-powered educational platform built to make quality learning accessible across Africa. As Co-Founder and CTO, I led the full technical architecture — from infrastructure design to AI integration to team leadership.
+
+The platform serves learners in multiple languages, with a focus on low-resource languages like Hausa, using a combination of commercial AI APIs and fine-tuned open-source models.
+
+## Key Engineering Challenges
+
+### Real-Time Language Translation
+
+The core accessibility feature of Northino is real-time content translation. We integrated Google Translate API as the primary engine, with a Redis caching layer that reduced API costs by 70% and cut average latency from 400ms to under 50ms for cached content.
+
+For domain-specific educational vocabulary, we fine-tuned Meta's NLLB (No Language Left Behind) model on our curriculum corpus, improving BLEU scores by 18% on our evaluation set compared to the base model.
+
+### Voice Recording & Transcription
+
+We built a voice recording and transcription pipeline to support audio-based learning. This involved:
+- Browser-based audio capture with the Web Audio API
+- Server-side transcription using a speech-to-text service
+- Post-processing to clean and format transcripts for educational use
+
+### Automated Curriculum Generation
+
+Integrating Gemini AI for curriculum generation reduced content creation time from days to hours. The pipeline uses structured prompts with JSON schema enforcement, a validation layer for pedagogical standards, and a human review queue for edge cases.
+
+## Architecture
+
+y. Key infrastructure components:
+
+- **PostgreSQL** for relational data (users, courses, enrollments)
+- **Redis** for caching, session management, and job queues
+- **BullMQ** for async processing of AI workloads
+- **Docker** for containerization and consistent deployments
+- **GCP** for cloud infrastructure
+
+## Northino Studio
+
+ses with AI assistance.
+
+## Impact
+
+- Serving learners across multiple African countries
+- Supporting content in English, Hausa, and other regional languages
+- Automated curriculum generation reducing educator workload significantly

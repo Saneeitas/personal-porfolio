@@ -28,10 +28,10 @@ export async function generateMetadata(
 		title: home.title,
 		description: home.description,
 		openGraph: {
-			title: `${person.firstName}'s Portfolio`,
-			description: 'Portfolio website showcasing my work.',
+			title: `${person.name} — ${person.role}`,
+			description: home.description,
 			url: baseURL,
-			siteName: `${person.firstName}'s Portfolio`,
+			siteName: `${person.name}`,
 			locale: 'en_US',
 			type: 'website',
 		},

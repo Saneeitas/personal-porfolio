@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saneeitas — Muhammad Sani Ibrahim · Brand Identity & Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#050810;
+  --deep:#080D1A;
+  --navy:#0C1426;
+  --card:#0F1A30;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --cyan:#00E5FF;
+  --green:#00FF94;
+  --amber:#FFB800;
+  --white:#F0F4FF;
+  --muted:rgba(240,244,255,0.45);
+  --faint:rgba(240,244,255,0.18);
+  --display:'Syne',sans-serif;
+  --body:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--void);color:var(--white);line-height:1.6;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(5,8,16,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.nav-brand{font-family:var(--display);font-size:16px;font-weight:800;letter-spacing:-0.02em;color:var(--cyan);padding:14px 0;flex-shrink:0}
+.nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nb{background:none;border:none;color:rgba(240,244,255,0.4);font-family:var(--body);font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;padding:14px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;text-decoration:none;display:inline-block}
+.nb:hover{color:var(--white)}
+.nb.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+
+/* ── SECTIONS ── */
+.section{display:none;padding-bottom:80px}
+.section.active{display:block}
+
+/* ── HERO ── */
+.hero{min-height:500px;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 32px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,black,transparent);pointer-events:none}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin:0 auto 24px;animation:pulse 2.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 8px var(--cyan)}50%{opacity:0.5;box-shadow:0 0 20px var(--cyan)}}
+.hero-eye{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;font-family:var(--mono)}
+.hero-name{font-family:var(--display);font-size:clamp(48px,8vw,96px);font-weight:800;letter-spacing:-0.03em;line-height:0.95;margin-bottom:12px}
+.hero-name em{color:var(--cyan);font-style:normal}
+.hero-sub{font-size:clamp(14px,2vw,17px);color:var(--muted);max-width:520px;margin-bottom:28px;font-weight:400}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:32px}
+.tag{display:inline-flex;align-items:center;background:rgba(0,229,255,0.07);border:1px solid rgba(0,229,255,0.18);color:rgba(240,244,255,0.65);font-size:11px;font-family:var(--mono);padding:5px 12px;border-radius:100px}
+.tag.g{background:rgba(0,255,148,0.07);border-color:rgba(0,255,148,0.2);color:rgba(0,255,148,0.75)}
+.tag.a{background:rgba(255,184,0,0.07);border-color:rgba(255,184,0,0.2);color:rgba(255,184,0,0.8)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,148,0.06);border:1px solid rgba(0,255,148,0.18);border-radius:100px;padding:8px 18px;font-size:12px;color:rgba(0,255,148,0.8);font-family:var(--mono)}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+
+/* ── SECTION HEADER ── */
+.sh{padding:56px 40px 32px}
+.sh-eye{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;font-family:var(--mono)}
+.sh-title{font-family:var(--display);font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-0.025em;line-height:1.05}
+.sh-title em{color:var(--cyan);font-style:normal}
+.sh-sub{font-size:14px;color:var(--muted);margin-top:10px;max-width:580px;line-height:1.7}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border);margin:0 40px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);margin:0 40px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);margin:0 40px}
+.card{background:var(--card);padding:28px;transition:background .2s}
+.card:hover{background:#122035}
+.card-eye{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;font-family:var(--mono)}
+.card-title{font-size:16px;font-weight:600;margin-bottom:8px;letter-spacing:-0.01em}
+.card-body{font-size:13px;color:var(--muted);line-height:1.75}
+.card-body strong{color:var(--white);font-weight:500}
+
+/* ── BRAND SECTION ── */
+.brand-wrap{padding:0 40px}
+.logo-showcase{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:48px 40px;margin-bottom:24px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.logo-row{display:flex;gap:48px;align-items:center;flex-wrap:wrap;justify-content:center}
+.lv{display:flex;flex-direction:column;align-items:center;gap:10px}
+.lv-label{font-size:10px;font-family:var(--mono);color:var(--faint)}
+.mark-desc{text-align:center;max-width:520px}
+.mark-desc-eye{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,229,255,0.45);margin-bottom:8px;font-family:var(--mono)}
+.mark-desc-text{font-size:13px;color:var(--muted);line-height:1.75}
+
+/* ── TAGLINES ── */
+.tagline-list{padding:0 40px}
+.tl-row{display:flex;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tl-row:last-child{border-bottom:none}
+.tl-num{font-size:10px;font-family:var(--mono);color:rgba(0,229,255,0.3);min-width:24px}
+.tl-text{font-size:16px;color:rgba(240,244,255,0.75);font-style:italic}
+.tl-text.hero-tag{font-size:21px;font-weight:700;color:var(--white);font-style:normal;font-family:var(--display)}
+
+/* ── COLOR PALETTE ── */
+.color-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;padding:0 40px;margin-bottom:8px}
+.col-sw{border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.col-block{height:70px}
+.col-info{background:var(--card);padding:12px}
+.col-name{font-size:12px;font-weight:600;margin-bottom:3px}
+.col-hex{font-size:10px;font-family:var(--mono);color:var(--muted)}
+
+/* ── TYPOGRAPHY ── */
+.type-spec{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px;margin:0 40px 20px}
+.ts-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;font-family:var(--mono)}
+
+/* ── TIMELINE ── */
+.timeline{padding:0 40px}
+.tl-item{display:flex;gap:28px;padding:32px 0;border-bottom:1px solid var(--border)}
+.tl-item:last-child{border-bottom:none}
+.tl-left{min-width:150px;flex-shrink:0}
+.tl-date{font-size:11px;font-family:var(--mono);color:var(--cyan);margin-bottom:5px}
+.tl-co{font-size:14px;font-weight:700;margin-bottom:4px}
+.tl-loc{font-size:11px;color:var(--faint);font-family:var(--mono)}
+.tl-right{flex:1}
+.tl-role{font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em;font-family:var(--display)}
+.tl-body{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:14px}
+.tl-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ttag{font-size:10px;font-family:var(--mono);background:rgba(0,229,255,0.05);border:1px solid rgba(0,229,255,0.12);color:rgba(240,244,255,0.45);padding:3px 10px;border-radius:100px}
+
+/* ── SKILLS ── */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);margin:0 40px}
+.skill-cat{background:var(--card);padding:28px}
+.skill-cat-title{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;font-family:var(--mono)}
+.skill-item{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.sdot2{width:5px;height:5px;border-radius:50%;background:var(--cyan);flex-shrink:0}
+.sdot2.g{background:var(--green)}
+.sdot2.a{background:var(--amber)}
+.skill-name{font-size:13px;color:rgba(240,244,255,0.7)}
+
+/* ── PROJECTS ── */
+.projects{padding:0 40px}
+.proj{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px;margin-bottom:16px;transition:border-color .2s}
+.proj:hover{border-color:rgba(0,229,255,0.2)}
+.proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.proj-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;font-family:var(--display)}
+.badge{font-size:10px;font-family:var(--mono);padding:5px 12px;border-radius:100px;white-space:nowrap}
+.badge-live{background:rgba(0,255,148,0.1);border:1px solid rgba(0,255,148,0.25);color:rgba(0,255,148,0.85)}
+.badge-metric{background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.25);color:rgba(0,229,255,0.85)}
+.badge-arch{background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.25);color:rgba(255,184,0,0.85)}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.proj-stack{display:flex;flex-wrap:wrap;gap:6px}
+.stag{font-size:10px;font-family:var(--mono);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,244,255,0.4);padding:3px 10px;border-radius:4px}
+
+/* ── CREDENTIALS ── */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--border);margin:0 40px 24px}
+.award{background:var(--card);padding:24px;border-top:3px solid var(--border)}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--border);margin:0 40px}
+.cert{background:var(--card);padding:24px;border-left:3px solid transparent;transition:border-color .2s}
+.cert:hover{border-left-color:var(--cyan)}
+.cert-org{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px;font-family:var(--mono)}
+.cert-name{font-size:14px;font-weight:600;margin-bottom:4px;line-height:1.4}
+.cert-date{font-size:11px;font-family:var(--mono);color:var(--faint)}
+
+/* ── BRAND GUIDELINES ── */
+.rule{border-left:3px solid var(--cyan);padding:18px 20px 18px 24px;background:var(--card);border-radius:0 8px 8px 0;margin:0 40px 12px}
+.rule.warn{border-left-color:var(--amber)}
+.rule.err{border-left-color:#FF4D4F}
+.rule h4{font-size:13px;font-weight:600;margin-bottom:5px}
+.rule p{font-size:12px;color:var(--muted);line-height:1.65}
+.rule code{font-family:var(--mono);font-size:11px;background:rgba(0,229,255,0.08);color:var(--cyan);padding:2px 6px;border-radius:4px}
+.do-dont{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin:0 40px 12px}
+.do{background:var(--card);padding:20px;border-top:3px solid var(--green)}
+.dont{background:var(--card);padding:20px;border-top:3px solid #FF4D4F}
+.do-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);margin-bottom:10px;font-family:var(--mono)}
+.dont-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#FF4D4F;margin-bottom:10px;font-family:var(--mono)}
+.do p,.dont p{font-size:12px;color:var(--muted);line-height:1.65}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);margin:0 40px}
+.ci{background:var(--card);padding:24px;display:flex;align-items:center;gap:14px;transition:background .2s}
+.ci:hover{background:#122035}
+.ci-icon{width:38px;height:38px;border-radius:8px;background:rgba(0,229,255,0.07);border:1px solid rgba(0,229,255,0.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-label{font-size:10px;color:var(--faint);margin-bottom:4px;font-family:var(--mono)}
+.ci-val{font-size:13px;font-weight:500;word-break:break-all}
+.ci-val a{color:var(--cyan);text-decoration:none}
+.ci-val a:hover{text-decoration:underline}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--border);margin:0}
+.stat{background:var(--card);padding:28px;text-align:center}
+.stat-val{font-family:var(--display);font-size:36px;font-weight:800;margin-bottom:5px}
+.stat-label{font-size:11px;color:var(--faint);font-family:var(--mono)}
+
+/* ── BIO ── */
+.bio-quote{font-size:16px;color:rgba(240,244,255,0.72);line-height:1.85;max-width:700px;border-left:3px solid rgba(0,229,255,0.22);padding-left:28px;margin-bottom:32px;font-style:italic}
+.bio-quote strong{color:var(--white);font-style:normal}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(0,229,255,0.15);border-radius:3px}
+
+@media(max-width:600px){
+  .sh{padding:40px 20px 24px}
+  .g2,.g3,.g4,.skills-wrap,.awards,.certs-grid,.contact-grid,.tl-item{margin:0 20px}
+  .tagline-list,.projects,.timeline,.brand-wrap,.type-spec,.rule,.do-dont,.color-row{padding-left:20px;padding-right:20px}
+  .tl-item{flex-direction:column;gap:12px}
+  .tl-left{min-width:unset}
+  nav{padding:0 16px}
+  .logo-row{gap:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-brand">saneeitas</div>
+  <div class="nav-links">
+    <button class="nb active" onclick="show('brand',this)">Brand</button>
+    <button class="nb" onclick="show('about',this)">About</button>
+    <button class="nb" onclick="show('exp',this)">Experience</button>
+    <button class="nb" onclick="show('skills',this)">Skills</button>
+    <button class="nb" onclick="show('projects',this)">Projects</button>
+    <button class="nb" onclick="show('creds',this)">Credentials</button>
+    <button class="nb" onclick="show('guidelines',this)">Guidelines</button>
+    <button class="nb" onclick="show('contact',this)">Contact</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-dot"></div>
+  <div class="hero-eye">Personal Brand Identity System · 2025</div>
+  <div class="hero-name">Sanee<em>itas</em></div>
+  <div class="hero-sub">Muhammad Sani Ibrahim · Software Engineer · Cloud Architect · Security Engineer</div>
+  <div class="hero-tags">
+    <span class="tag">Backend Engineering</span>
+    <span class="tag">Cloud Infrastructure</span>
+    <span class="tag g">DevSecOps</span>
+    <span class="tag g">AI Systems</span>
+    <span class="tag a">Cybersecurity</span>
+    <span class="tag a">System Architecture</span>
+  </div>
+  <div class="status-pill"><span class="sdot"></span>Open to select collaborations · Kano, Nigeria</div>
+</div>
+
+<!-- ══════════ BRAND IDENTITY ══════════ -->
+<section class="section active" id="brand">
+  <div class="sh">
+    <div class="sh-eye">Section 01</div>
+    <div class="sh-title">Brand <em>Identity</em> System</div>
+    <div class="sh-sub">A personal brand built on engineering precision, African roots, and global-standard technical excellence.</div>
+  </div>
+
+  <!-- LOGO SYSTEM -->
+  <div class="brand-wrap">
+    <div class="logo-showcase">
+      <div class="logo-row">
+
+        <!-- Full lockup dark -->
+        <div class="lv">
+          <svg width="220" height="56" viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="220" height="56" rx="10" fill="#080D1A"/>
+            <circle cx="24" cy="28" r="8" fill="none" stroke="#00E5FF" stroke-width="2"/>
+            <circle cx="24" cy="28" r="3.5" fill="#00E5FF"/>
+            <line x1="24" y1="14" x2="24" y2="20" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="24" y1="36" x2="24" y2="42" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="11" y1="21" x2="16" y2="24" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="32" y1="24" x2="37" y2="21" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="11" y1="35" x2="16" y2="32" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="32" y1="32" x2="37" y2="35" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="48" y="36" fill="#F0F4FF" font-family="Syne,Georgia,serif" font-size="24" font-weight="800" letter-spacing="-0.5">saneeitas</text>
+          </svg>
+          <div class="lv-label">Full Lockup · Dark</div>
+        </div>
+
+        <!-- Icon mark -->
+        <div class="lv">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="56" height="56" rx="14" fill="#0C1426"/>
+            <circle cx="28" cy="28" r="9.5" fill="none" stroke="#00E5FF" stroke-width="2.2"/>
+            <circle cx="28" cy="28" r="4" fill="#00E5FF"/>
+            <line x1="28" y1="10" x2="28" y2="18.5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="28" y1="37.5" x2="28" y2="46" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="10.5" y1="18.5" x2="18" y2="23" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="38" y1="23" x2="45.5" y2="18.5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="10.5" y1="37.5" x2="18" y2="33" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="38" y1="33" x2="45.5" y2="37.5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div class="lv-label">Icon Mark</div>
+        </div>
+
+        <!-- Monogram -->
+        <div class="lv">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="56" height="56" rx="14" fill="#00E5FF"/>
+            <text x="28" y="38" fill="#050810" font-family="Syne,Georgia,serif" font-size="28" font-weight="800" text-anchor="middle" letter-spacing="-0.5">Si</text>
+          </svg>
+          <div class="lv-label">Monogram</div>
+        </div>
+
+        <!-- Full lockup light -->
+        <div class="lv">
+          <svg width="220" height="56" viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="220" height="56" rx="10" fill="#F0F4FF"/>
+            <circle cx="24" cy="28" r="8" fill="none" stroke="#0C1426" stroke-width="2"/>
+            <circle cx="24" cy="28" r="3.5" fill="#0C1426"/>
+            <line x1="24" y1="14" x2="24" y2="20" stroke="#0C1426" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="24" y1="36" x2="24" y2="42" stroke="#0C1426" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="11" y1="21" x2="16" y2="24" stroke="#0C1426" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="32" y1="24" x2="37" y2="21" stroke="#0C1426" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="11" y1="35" x2="16" y2="32" stroke="#0C1426" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="32" y1="32" x2="37" y2="35" stroke="#0C1426" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="48" y="36" fill="#050810" font-family="Syne,Georgia,serif" font-size="24" font-weight="800" letter-spacing="-0.5">saneeitas</text>
+          </svg>
+          <div class="lv-label">Full Lockup · Light</div>
+        </div>
+
+        <!-- Favicon -->
+        <div class="lv">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="6" fill="#0C1426"/>
+            <circle cx="16" cy="16" r="5.5" fill="none" stroke="#00E5FF" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="2" fill="#00E5FF"/>
+            <line x1="16" y1="7"  x2="16" y2="10.5" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="16" y1="21.5" x2="16" y2="25" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="7.5" y1="11" x2="10.8" y2="13" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="21.2" y1="13" x2="24.5" y2="11" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="7.5" y1="21" x2="10.8" y2="19" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="21.2" y1="19" x2="24.5" y2="21" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="lv-label">Favicon 32×32</div>
+        </div>
+
+      </div><!-- /logo-row -->
+
+      <!-- Concept note -->
+      <div class="mark-desc">
+        <div class="mark-desc-eye">Mark Concept: The Signal Node</div>
+        <div class="mark-desc-text">A central node with six radial spokes — representing a networked engineer at the intersection of cloud, backend systems, security, AI, DevOps, and architecture. The double-ring echoes both a radar target and a network broadcast: precision engineering meets global reach. The name "saneeitas" is a personal identifier — distinctive, memorable, and impossible to mistake.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAGLINES -->
+  <div class="sh" style="padding-bottom:16px;padding-top:40px">
+    <div class="sh-eye">Personal Taglines</div>
+    <div class="sh-title" style="font-size:24px">Positioning Lines</div>
+    <div class="sh-sub">Use these across your portfolio, LinkedIn, bio, and pitch introductions.</div>
+  </div>
+  <div class="tagline-list">
+    <div class="tl-row"><span class="tl-num">01</span><span class="tl-text hero-tag">Secure by Design. Scalable by Nature.</span></div>
+    <div class="tl-row"><span class="tl-num">02</span><span class="tl-text hero-tag">I Build Systems That Don't Break.</span></div>
+    <div class="tl-row"><span class="tl-num">03</span><span class="tl-text">Engineering the infrastructure African technology deserves.</span></div>
+    <div class="tl-row"><span class="tl-num">04</span><span class="tl-text">Cloud-native. Security-first. Africa-rooted.</span></div>
+    <div class="tl-row"><span class="tl-num">05</span><span class="tl-text">From zero-trust to zero-downtime.</span></div>
+    <div class="tl-row"><span class="tl-num">06</span><span class="tl-text">I architect the invisible layer your product depends on.</span></div>
+    <div class="tl-row"><span class="tl-num">07</span><span class="tl-text">Backend deep. Security deeper.</span></div>
+    <div class="tl-row"><span class="tl-num">08</span><span class="tl-text">Precision engineering. Permanent results.</span></div>
+    <div class="tl-row"><span class="tl-num">09</span><span class="tl-text">5+ years building systems that serve millions.</span></div>
+    <div class="tl-row"><span class="tl-num">10</span><span class="tl-text">Where African ambition meets world-class engineering.</span></div>
+  </div>
+  <div style="margin:16px 40px 0;padding:16px 20px;background:rgba(0,229,255,0.05);border:1px solid rgba(0,229,255,0.15);border-radius:8px">
+    <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:var(--cyan);font-family:var(--mono);margin-bottom:6px">Recommended Primary Tagline</div>
+    <div style="font-size:20px;font-weight:800;font-family:var(--display)">Secure by Design. Scalable by Nature.</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px">Directly communicates your two core pillars. Memorable cadence. Works on a business card, LinkedIn headline, and portfolio hero.</div>
+  </div>
+
+  <!-- COLOR SYSTEM -->
+  <div class="sh" style="padding-bottom:16px;padding-top:40px">
+    <div class="sh-eye">Brand Color System</div>
+    <div class="sh-title" style="font-size:24px">Color <em>Palette</em></div>
+  </div>
+  <div class="color-row">
+    <div class="col-sw"><div class="col-block" style="background:#050810"></div><div class="col-info"><div class="col-name">Void</div><div class="col-hex">#050810 · Primary BG</div></div></div>
+    <div class="col-sw"><div class="col-block" style="background:#0C1426"></div><div class="col-info"><div class="col-name">Deep Navy</div><div class="col-hex">#0C1426 · Surfaces/Cards</div></div></div>
+    <div class="col-sw"><div class="col-block" style="background:#00E5FF"></div><div class="col-info"><div class="col-name">Signal Cyan</div><div class="col-hex">#00E5FF · Primary Accent</div></div></div>
+    <div class="col-sw"><div class="col-block" style="background:#00FF94"></div><div class="col-info"><div class="col-name">System Green</div><div class="col-hex">#00FF94 · Success/Live</div></div></div>
+    <div class="col-sw"><div class="col-block" style="background:#FFB800"></div><div class="col-info"><div class="col-name">Amber</div><div class="col-hex">#FFB800 · Warning/AI</div></div></div>
+    <div class="col-sw"><div class="col-block" style="background:#F0F4FF;border-bottom:1px solid rgba(0,0,0,0.05)"></div><div class="col-info"><div class="col-name" style="color:#050810">Ice White</div><div class="col-hex" style="color:rgba(5,8,16,0.4)">#F0F4FF · Primary text</div></div></div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="sh" style="padding-bottom:16px;padding-top:40px">
+    <div class="sh-eye">Typography System</div>
+    <div class="sh-title" style="font-size:24px">Type <em>Stack</em></div>
+  </div>
+  <div class="type-spec">
+    <div class="ts-label">Display — Syne 800 · Heroes, Name, Pull Quotes</div>
+    <div style="font-family:'Syne',sans-serif;font-size:clamp(32px,6vw,64px);font-weight:800;letter-spacing:-0.03em;line-height:0.95;margin-bottom:12px">Muhammad Sani<br><span style="color:#00E5FF">Ibrahim</span></div>
+    <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:rgba(240,244,255,0.2);margin-bottom:28px">Syne · 800 · clamp(32px,6vw,64px) · letter-spacing -0.03em</div>
+
+    <div class="ts-label">Body — Space Grotesk 400/500 · All general text</div>
+    <div style="font-size:15px;color:rgba(240,244,255,0.65);line-height:1.8;max-width:580px;margin-bottom:8px">Software Engineer with 5+ years building scalable backend systems, cloud infrastructure, and security-first architectures for production environments serving tens of thousands of users across Africa and globally.</div>
+    <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:rgba(240,244,255,0.2);margin-bottom:28px">Space Grotesk · 400 · 14–16px · line-height 1.7–1.8</div>
+
+    <div class="ts-label">Mono — JetBrains Mono · Labels, Code, Tags, Metadata</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#00E5FF;line-height:1.8;margin-bottom:8px">
+      const engineer = {<br>
+      &nbsp;&nbsp;cloud: <span style="color:#00FF94">"AWS · GCP · DigitalOcean"</span>,<br>
+      &nbsp;&nbsp;security: <span style="color:#FFB800">"DevSecOps · ZeroTrust"</span>,<br>
+      &nbsp;&nbsp;ai: <span style="color:#00FF94">true</span>,<br>
+      &nbsp;&nbsp;location: <span style="color:#00FF94">"Kano, Nigeria 🇳🇬"</span><br>
+      }
+    </div>
+    <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:rgba(240,244,255,0.2)">JetBrains Mono · 400/500 · 10–14px · Labels, code blocks, eyebrows, tags</div>
+  </div>
+
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="section" id="about">
+  <div class="sh">
+    <div class="sh-eye">Section 02</div>
+    <div class="sh-title">About <em>Muhammad Sani</em></div>
+    <div class="sh-sub">Engineer. Co-founder. Builder of systems that serve millions.</div>
+  </div>
+
+  <div style="padding:0 40px 32px">
+    <p class="bio-quote">I'm a <strong>Software Engineer, Cloud Architect, and Security Engineer</strong> based in Kano, Nigeria. I build the systems that don't make headlines — the backend infrastructure, cloud pipelines, and security layers that make products fast, reliable, and trustworthy at scale.<br><br>
+    Currently co-founding and leading engineering at <strong>YARE</strong>, an AI-powered multilingual content platform connecting creators, translators, and voice artists across African languages. Previously co-founded <strong>Northino</strong>, an e-learning platform that served 22,000+ learners with African-language-localized digital education.<br><br>
+    Pursuing a <strong>Master's in Cybersecurity &amp; Digital Forensics</strong> while advancing expertise in cloud security, threat modeling, and secure software architecture. My philosophy: <strong>security is not a feature — it's the foundation.</strong></p>
+  </div>
+
+  <div class="g2">
+    <div class="card"><div class="card-eye">Currently</div><div class="card-title">Co-Founder &amp; CTO · YARE</div><div class="card-body">Leading architecture and engineering of an AI-powered multilingual content infrastructure platform for African language creators.</div></div>
+    <div class="card"><div class="card-eye">Also</div><div class="card-title">Software Engineer · Ctrl F2</div><div class="card-body">End-to-end development and cloud deployment on AWS, GCP, DigitalOcean with Docker-based CI/CD pipelines.</div></div>
+    <div class="card"><div class="card-eye">Studying</div><div class="card-title">MSc Cybersecurity &amp; Digital Forensics</div><div class="card-body">Iconic Open University · 2026–2027. Threat modeling, application security, cloud security, forensic investigation.</div></div>
+    <div class="card"><div class="card-eye">Foundation</div><div class="card-title">BSc Software Engineering</div><div class="card-body">Al-Qalam University Katsina · 2019–2023. Systems design, data structures, software architecture.</div></div>
+  </div>
+
+  <div class="stats-row" style="margin:1px 40px 0">
+    <div class="stat"><div class="stat-val" style="color:var(--cyan)">5+</div><div class="stat-label">Years Engineering</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--green)">22k+</div><div class="stat-label">Platform Users</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--amber)">3</div><div class="stat-label">Companies Built</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--cyan)">30%</div><div class="stat-label">Latency Cut (Bookbay)</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--green)">2</div><div class="stat-label">Startups Co-founded</div></div>
+  </div>
+</section>
+
+<!-- ══════════ EXPERIENCE ══════════ -->
+<section class="section" id="exp">
+  <div class="sh">
+    <div class="sh-eye">Section 03</div>
+    <div class="sh-title">Work <em>Experience</em></div>
+    <div class="sh-sub">Building production systems across startups, enterprises, and platforms since 2019.</div>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-date">Sept 2025 – Present</div><div class="tl-co">YARE</div><div class="tl-loc">Nigeria</div></div>
+      <div class="tl-right">
+        <div class="tl-role">Co-Founder, CTO &amp; Software Architect</div>
+        <div class="tl-body">Leading engineering, cloud infrastructure, and technical strategy for an AI-powered multilingual content platform. Architecting systems enabling creators, translators, and voice artists to collaborate at scale across African languages — from backend services to cloud infrastructure to AI pipelines.</div>
+        <div class="tl-tags"><span class="ttag">AI Systems</span><span class="ttag">Cloud Architecture</span><span class="ttag">Multilingual NLP</span><span class="ttag">System Design</span><span class="ttag">Technical Strategy</span><span class="ttag">CTO</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-date">Sept 2024 – Present</div><div class="tl-co">Ctrl F2</div><div class="tl-loc">Dallas, TX · Remote</div></div>
+      <div class="tl-right">
+        <div class="tl-role">Software Engineer</div>
+        <div class="tl-body">End-to-end development and deployment of client products. Architected cloud infrastructure on AWS, GCP, and DigitalOcean with CI/CD pipelines using Docker and GitHub Actions. Designed responsive UIs and prepared technical proposals with architecture, timelines, and cost estimates for client approval.</div>
+        <div class="tl-tags"><span class="ttag">AWS</span><span class="ttag">GCP</span><span class="ttag">DigitalOcean</span><span class="ttag">Docker</span><span class="ttag">GitHub Actions</span><span class="ttag">CI/CD</span><span class="ttag">Full-stack</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-date">2021 – Present</div><div class="tl-co">Northino</div><div class="tl-loc">Kano, Nigeria</div></div>
+      <div class="tl-right">
+        <div class="tl-role">Co-Founder &amp; CTO</div>
+        <div class="tl-body">Co-founded and led technical architecture of a large-scale e-learning platform serving 22,000+ learners. Built complete backend: authentication, content delivery, course management, and admin dashboards. Implemented AI-assisted language translation workflows for African language localization. Defined cloud infrastructure, DevOps workflows, and the full technical roadmap from 0 to production scale.</div>
+        <div class="tl-tags"><span class="ttag">Node.js</span><span class="ttag">MongoDB</span><span class="ttag">AI Translation</span><span class="ttag">Localization</span><span class="ttag">DevOps</span><span class="ttag">22k+ users</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-date">Feb – Oct 2024</div><div class="tl-co">Bookbay_App</div><div class="tl-loc">Kano, Nigeria</div></div>
+      <div class="tl-right">
+        <div class="tl-role">Senior Backend Engineer</div>
+        <div class="tl-body">Led scalable backend services with Node.js/Express.js supporting core platform features. Reduced API response latency by ~30% through database query optimization and improved indexing. Implemented secure auth/authorization mechanisms. Designed backend architecture for growing concurrent request handling without performance degradation.</div>
+        <div class="tl-tags"><span class="ttag">Node.js</span><span class="ttag">Express.js</span><span class="ttag">REST APIs</span><span class="ttag">Query Optimization</span><span class="ttag">Auth Systems</span><span class="ttag">30% Latency Cut</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-date">Feb 2023 – Mar 2025</div><div class="tl-co">Pailot Services</div><div class="tl-loc">Lagos, Nigeria</div></div>
+      <div class="tl-right">
+        <div class="tl-role">Backend Engineer</div>
+        <div class="tl-body">Developed backend services for a decentralized logistics platform with blockchain-based payment workflows. Designed RESTful APIs and database schemas ensuring reliable data flow, consistency, and long-term maintainability under production load.</div>
+        <div class="tl-tags"><span class="ttag">Blockchain</span><span class="ttag">REST API</span><span class="ttag">PostgreSQL</span><span class="ttag">Decentralized</span><span class="ttag">Logistics</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-date">May – Aug 2024</div><div class="tl-co">FlexiSAF Edusoft</div><div class="tl-loc">Nigeria</div></div>
+      <div class="tl-right">
+        <div class="tl-role">Backend Development Intern</div>
+        <div class="tl-body">Built backend components using Java and Spring Framework for enterprise application architecture. Practiced schema migration with Flyway. Explored Quarkus for cloud-native services. Expanded expertise into enterprise Java-based backend systems beyond Node.js.</div>
+        <div class="tl-tags"><span class="ttag">Java</span><span class="ttag">Spring Framework</span><span class="ttag">Quarkus</span><span class="ttag">Flyway</span><span class="ttag">Enterprise</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-date">Mar – Jul 2024</div><div class="tl-co">NODO</div><div class="tl-loc">Remote</div></div>
+      <div class="tl-right">
+        <div class="tl-role">Technical Writer</div>
+        <div class="tl-body">Authored articles on emerging technology including Web3, blockchain, and decentralized systems. Translated complex technical concepts into accessible content for broad audiences.</div>
+        <div class="tl-tags"><span class="ttag">Technical Writing</span><span class="ttag">Web3</span><span class="ttag">Blockchain</span><span class="ttag">Content Strategy</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-date">Jul 2022 – Jul 2023</div><div class="tl-co">GDSC</div><div class="tl-loc">Al-Qalam University</div></div>
+      <div class="tl-right">
+        <div class="tl-role">Core Team &amp; Backend Facilitator</div>
+        <div class="tl-body">Core team member of Google Developer Student Club. Facilitated backend development sessions mentoring students in PHP and MySQL through hands-on workshops and practical demonstrations.</div>
+        <div class="tl-tags"><span class="ttag">Mentorship</span><span class="ttag">PHP</span><span class="ttag">MySQL</span><span class="ttag">Backend</span><span class="ttag">Teaching</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ SKILLS ══════════ -->
+<section class="section" id="skills">
+  <div class="sh">
+    <div class="sh-eye">Section 04</div>
+    <div class="sh-title">Technical <em>Skills</em></div>
+    <div class="sh-sub">Full-stack of an engineering discipline — from API design to cloud infrastructure to security architecture.</div>
+  </div>
+  <div class="skills-wrap">
+    <div class="skill-cat">
+      <div class="skill-cat-title">Backend Engineering</div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Node.js / Express.js</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Java / Spring Framework</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Quarkus (Cloud-native Java)</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">RESTful API Design</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Microservices Architecture</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">PostgreSQL / MongoDB</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Auth &amp; Authorization Systems</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Performance &amp; Query Optimization</span></div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title" style="color:var(--green)">Cloud Infrastructure</div>
+      <div class="skill-item"><span class="sdot2 g"></span><span class="skill-name">AWS (Certified Foundations)</span></div>
+      <div class="skill-item"><span class="sdot2 g"></span><span class="skill-name">Google Cloud Platform</span></div>
+      <div class="skill-item"><span class="sdot2 g"></span><span class="skill-name">DigitalOcean</span></div>
+      <div class="skill-item"><span class="sdot2 g"></span><span class="skill-name">Docker / Containerization</span></div>
+      <div class="skill-item"><span class="sdot2 g"></span><span class="skill-name">CI/CD Pipeline Design</span></div>
+      <div class="skill-item"><span class="sdot2 g"></span><span class="skill-name">GitHub Actions</span></div>
+      <div class="skill-item"><span class="sdot2 g"></span><span class="skill-name">Cloud-native Architecture</span></div>
+      <div class="skill-item"><span class="sdot2 g"></span><span class="skill-name">Infrastructure as Code</span></div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title" style="color:var(--amber)">Security Engineering</div>
+      <div class="skill-item"><span class="sdot2 a"></span><span class="skill-name">DevSecOps</span></div>
+      <div class="skill-item"><span class="sdot2 a"></span><span class="skill-name">Cloud Security (CCSE)</span></div>
+      <div class="skill-item"><span class="sdot2 a"></span><span class="skill-name">Threat Modeling</span></div>
+      <div class="skill-item"><span class="sdot2 a"></span><span class="skill-name">Application Security</span></div>
+      <div class="skill-item"><span class="sdot2 a"></span><span class="skill-name">Secure Software Architecture</span></div>
+      <div class="skill-item"><span class="sdot2 a"></span><span class="skill-name">Zero-Trust Design</span></div>
+      <div class="skill-item"><span class="sdot2 a"></span><span class="skill-name">Security Operations</span></div>
+      <div class="skill-item"><span class="sdot2 a"></span><span class="skill-name">Digital Forensics (studying)</span></div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">AI, Systems &amp; Other</div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">AI-powered Product Architecture</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Multilingual NLP Systems</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Amazon Q Developer</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Generative AI Integration</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Distributed Systems</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Blockchain / Web3</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Technical Writing</span></div>
+      <div class="skill-item"><span class="sdot2"></span><span class="skill-name">Team Leadership &amp; Mentorship</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROJECTS ══════════ -->
+<section class="section" id="projects">
+  <div class="sh">
+    <div class="sh-eye">Section 05</div>
+    <div class="sh-title">Selected <em>Projects</em></div>
+    <div class="sh-sub">Live platforms, production APIs, and architectural systems built from zero to scale.</div>
+  </div>
+  <div class="projects">
+
+    <div class="proj">
+      <div class="proj-header">
+        <div class="proj-name">YARE — AI Multilingual Content Platform</div>
+        <span class="badge badge-live">● Live · CTO</span>
+      </div>
+      <div class="proj-desc">AI-powered multilingual content platform connecting creators, translators, and voice artists across African languages. Architected the full technical stack — backend services, cloud infrastructure, AI translation pipelines, and scalable content delivery. Currently leading as Co-Founder &amp; CTO, defining the platform's engineering strategy and roadmap.</div>
+      <div class="proj-stack"><span class="stag">Node.js</span><span class="stag">Cloud Infrastructure</span><span class="stag">AI/NLP</span><span class="stag">Multilingual</span><span class="stag">Microservices</span><span class="stag">African Languages</span><span class="stag">CTO</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-header">
+        <div class="proj-name">Northino — E-learning Platform</div>
+        <span class="badge badge-metric">22,000+ Learners</span>
+      </div>
+      <div class="proj-desc">Large-scale e-learning platform breaking language barriers in digital education through African language localization. Built complete backend infrastructure: authentication systems, content delivery pipeline, course management, and admin dashboards. Implemented AI-assisted language translation workflows. Co-founded and scaled from 0 to 22,000+ active learners.</div>
+      <div class="proj-stack"><span class="stag">Node.js</span><span class="stag">MongoDB</span><span class="stag">AI Translation</span><span class="stag">Localization</span><span class="stag">DevOps</span><span class="stag">EdTech</span><span class="stag">22k users</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-header">
+        <div class="proj-name">Bookbay Backend — API Performance Engineering</div>
+        <span class="badge badge-metric">~30% Latency Reduction</span>
+      </div>
+      <div class="proj-desc">Led senior backend engineering for Bookbay_App's core platform. Architected scalable RESTful API services in Node.js/Express.js with secure authentication and authorization. Achieved ~30% reduction in API response latency through systematic database query optimization, improved indexing strategies, and backend performance tuning. Designed for concurrent request scaling without degradation.</div>
+      <div class="proj-stack"><span class="stag">Node.js</span><span class="stag">Express.js</span><span class="stag">REST APIs</span><span class="stag">Query Optimization</span><span class="stag">Indexing</span><span class="stag">Performance Engineering</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-header">
+        <div class="proj-name">Pailot — Decentralized Logistics Backend</div>
+        <span class="badge badge-arch">Architecture</span>
+      </div>
+      <div class="proj-desc">Backend infrastructure for a decentralized logistics platform with blockchain-based payment workflows. Designed RESTful APIs and database schemas for reliable, consistent, and maintainable data flow across a decentralized logistics network. Worked with cross-functional teams to deliver a production-ready system.</div>
+      <div class="proj-stack"><span class="stag">Node.js</span><span class="stag">Blockchain</span><span class="stag">PostgreSQL</span><span class="stag">REST API</span><span class="stag">Decentralized</span><span class="stag">Logistics</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-header">
+        <div class="proj-name">Multi-cloud Client Deployments · Ctrl F2</div>
+        <span class="badge badge-live">● Production</span>
+      </div>
+      <div class="proj-desc">End-to-end cloud deployment pipelines for multiple client products. Infrastructure architected across AWS, GCP, and DigitalOcean with Docker containerization and GitHub Actions CI/CD. Designed responsive front-end interfaces alongside backend systems. Prepared technical proposals with architecture decisions, timelines, and cost estimates.</div>
+      <div class="proj-stack"><span class="stag">AWS</span><span class="stag">GCP</span><span class="stag">DigitalOcean</span><span class="stag">Docker</span><span class="stag">GitHub Actions</span><span class="stag">CI/CD</span><span class="stag">Full-stack</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ CREDENTIALS ══════════ -->
+<section class="section" id="creds">
+  <div class="sh">
+    <div class="sh-eye">Section 06</div>
+    <div class="sh-title">Credentials &amp; <em>Recognition</em></div>
+    <div class="sh-sub">Certifications, program memberships, and industry recognition.</div>
+  </div>
+
+  <div class="awards">
+    <div class="award" style="border-top-color:#FFB800">
+      <div style="font-size:22px;margin-bottom:8px">🏆</div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:4px">Developer of the Year</div>
+      <div style="font-size:12px;color:var(--muted)">Recognized for engineering excellence</div>
+    </div>
+    <div class="award" style="border-top-color:#00E5FF">
+      <div style="font-size:22px;margin-bottom:8px">⬡</div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:4px">Microsoft Founders Hub</div>
+      <div style="font-size:12px;color:var(--muted)">Member</div>
+    </div>
+    <div class="award" style="border-top-color:#00FF94">
+      <div style="font-size:22px;margin-bottom:8px">🍃</div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:4px">MongoDB for Startups</div>
+      <div style="font-size:12px;color:var(--muted)">Program Member</div>
+    </div>
+    <div class="award" style="border-top-color:#76B900">
+      <div style="font-size:22px;margin-bottom:8px">⚡</div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:4px">NVIDIA Developer Program</div>
+      <div style="font-size:12px;color:var(--muted)">Member</div>
+    </div>
+    <div class="award" style="border-top-color:#FF6B00">
+      <div style="font-size:22px;margin-bottom:8px">🔶</div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:4px">Y Combinator</div>
+      <div style="font-size:12px;color:var(--muted)">Startup / Entrepreneurship · 2025</div>
+    </div>
+  </div>
+
+  <div style="padding:32px 40px 16px"><div class="sh-eye">Certifications</div></div>
+  <div class="certs-grid">
+    <div class="cert"><div class="cert-org">ICDF Academy</div><div class="cert-name">Certified Cloud Security Engineer (CCSE)</div><div class="cert-date">April 2026</div></div>
+    <div class="cert"><div class="cert-org">AWS Academy</div><div class="cert-name">AWS Academy Graduate — Cloud Foundations</div><div class="cert-date">Badge Certified</div></div>
+    <div class="cert"><div class="cert-org">Google for Startups</div><div class="cert-name">Generative AI Program</div><div class="cert-date">Feb – Mar 2025</div></div>
+    <div class="cert"><div class="cert-org">Amazon</div><div class="cert-name">Software Development with Amazon Q Developer</div><div class="cert-date">Certified</div></div>
+    <div class="cert"><div class="cert-org">Y Combinator</div><div class="cert-name">Entrepreneurship &amp; Startup Development</div><div class="cert-date">Jan – Mar 2025</div></div>
+    <div class="cert"><div class="cert-org">Bootcamp</div><div class="cert-name">MERN Stack — Full Practical Project</div><div class="cert-date">Certified</div></div>
+    <div class="cert"><div class="cert-org">Dev Tools</div><div class="cert-name">Practical Git &amp; Github Bootcamp</div><div class="cert-date">Certified</div></div>
+    <div class="cert"><div class="cert-org">AI Tools</div><div class="cert-name">How to Boost Productivity with AI Tools</div><div class="cert-date">Certified</div></div>
+  </div>
+</section>
+
+<!-- ══════════ BRAND GUIDELINES ══════════ -->
+<section class="section" id="guidelines">
+  <div class="sh">
+    <div class="sh-eye">Section 07</div>
+    <div class="sh-title">Brand <em>Guidelines</em></div>
+    <div class="sh-sub">Rules that keep the Saneeitas brand consistent across every surface and context.</div>
+  </div>
+
+  <div class="rule"><h4>Logo Clear Space</h4><p>Always maintain minimum clear space equal to the height of the letter "s" in the wordmark on all four sides. No text, graphics, or other elements within this zone.</p></div>
+  <div class="rule"><h4>Minimum Logo Size</h4><p>Full wordmark lockup: minimum <code>120px</code> wide (digital) / <code>28mm</code> (print). Icon mark alone: minimum <code>24px</code>. Favicon: <code>16×16px</code>.</p></div>
+  <div class="rule"><h4>Approved Color Backgrounds</h4><p>Full lockup on <code>#050810</code> (primary dark). Full lockup on <code>#F0F4FF</code> (white). Icon mark on <code>#0C1426</code> navy. Monogram: cyan <code>#00E5FF</code> background with dark text. Never place on busy photographic backgrounds without a dark overlay panel.</p></div>
+  <div class="rule"><h4>Typography Rule</h4><p>Syne 800 for display/name only. Space Grotesk for all body text and UI. JetBrains Mono for all code, labels, tags, and metadata. Never substitute with system-ui, Arial, or Inter for branded materials.</p></div>
+  <div class="rule warn"><h4>Color Hierarchy</h4><p>Signal Cyan <code>#00E5FF</code> is your signature color — it should appear in every branded communication as the primary accent. Amber <code>#FFB800</code> and Green <code>#00FF94</code> are secondary accents for semantic states. Never use them as primary brand colors.</p></div>
+
+  <div style="padding:24px 40px 12px"><div class="sh-eye">Logo Do's &amp; Don'ts</div></div>
+  <div class="do-dont">
+    <div class="do">
+      <div class="do-label">✓ Do</div>
+      <p>Use the icon mark on dark navy backgrounds. Use the wordmark lockup for full-brand contexts. Use the monogram for small-format social avatars. Maintain generous clear space at all times. Use cyan on dark for maximum brand recognition.</p>
+    </div>
+    <div class="dont">
+      <div class="dont-label">✗ Don't</div>
+      <p>Never stretch, skew, rotate, or distort the mark. Never recolor the wordmark in any color other than white or black. Never add drop shadows, glows, or outlines. Never use below minimum sizes. Never place the logo on a similar-tone background without sufficient contrast.</p>
+    </div>
+    <div class="do">
+      <div class="do-label">✓ Voice: Write Like This</div>
+      <p>"Reduced API latency by 30% through systematic query optimization." / "Architected multi-region cloud infrastructure handling 12,000+ concurrent requests." / "Security isn't a feature — it's the foundation."</p>
+    </div>
+    <div class="dont">
+      <div class="dont-label">✗ Never Write Like This</div>
+      <p>"I'm passionate about leveraging cutting-edge technologies to synergize impactful solutions!" / "Highly motivated team player with excellent communication skills!" / "I love coding and building amazing things!!! 🚀🚀🚀"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="section" id="contact">
+  <div class="sh">
+    <div class="sh-eye">Section 08</div>
+    <div class="sh-title">Get In <em>Touch</em></div>
+    <div class="sh-sub">Available for backend engineering contracts, cloud architecture consulting, and security advisory roles.</div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="ci">
+      <div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:muhdsanee87@gmail.com">muhdsanee87@gmail.com</a></div></div>
+    </div>
+    <div class="ci">
+      <div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 13 13 0 01-3-3 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+      <div><div class="ci-label">Phone</div><div class="ci-val">+234 703 341 5593</div></div>
+    </div>
+    <div class="ci">
+      <div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></div>
+      <div><div class="ci-label">LinkedIn</div><div class="ci-val"><a href="https://linkedin.com/in/msibrahim" target="_blank">linkedin.com/in/msibrahim</a></div></div>
+    </div>
+    <div class="ci">
+      <div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div>
+      <div><div class="ci-label">GitHub</div><div class="ci-val"><a href="https://github.com/saneeitas" target="_blank">github.com/saneeitas</a></div></div>
+    </div>
+    <div class="ci">
+      <div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <div><div class="ci-label">Portfolio</div><div class="ci-val"><a href="https://saneeitas.com" target="_blank">saneeitas.com</a></div></div>
+    </div>
+    <div class="ci">
+      <div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00FF94" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div><div class="ci-label">Location</div><div class="ci-val">Kano, Nigeria · Remote-ready 🌍</div></div>
+    </div>
+  </div>
+
+  <div style="margin:24px 40px 0;background:var(--card);border:1px solid rgba(0,229,255,0.12);border-radius:12px;padding:32px">
+    <div style="font-family:var(--display);font-size:24px;font-weight:800;margin-bottom:10px">Open to work that matters.</div>
+    <div style="font-size:14px;color:var(--muted);line-height:1.8;max-width:580px;margin-bottom:20px">I take on select backend engineering, cloud architecture, and security consulting engagements. If you're building something meaningful — especially at the intersection of technology and African digital infrastructure — let's talk.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="tag">Backend Engineering</span>
+      <span class="tag">Cloud Architecture</span>
+      <span class="tag g">DevSecOps Consulting</span>
+      <span class="tag g">Security Review</span>
+      <span class="tag a">Technical Advisory</span>
+      <span class="tag a">CTO-as-a-Service</span>
+    </div>
+  </div>
+</section>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>

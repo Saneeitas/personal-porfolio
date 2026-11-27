@@ -3,25 +3,23 @@ import { InlineCode } from "@/once-ui/components";
 const createI18nContent = (t) => {
     const person = {
         firstName: 'Muhammad',
-        lastName:  'Sani',
+        lastName:  'Sani Ibrahim',
         get name() {
             return `${this.firstName} ${this.lastName}`;
         },
         role:      t("person.role"),
         avatar:    '/images/avatar.png',
-        location:  'Asia/Jakarta',        // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-        languages: ['English', 'Bahasa']  // optional: Leave the array empty if you don't want to display languages
+        location:  'Africa/Lagos',
+        languages: ['English', 'Hausa']
     }
 
     const newsletter = {
         display: true,
-        title: <>{t("newsletter.title", {firstName: person.firstName})}</>,
+        title: <>{t("newsletter.title")}</>,
         description: <>{t("newsletter.description")}</>
     }
 
     const social = [
-        // Links are automatically displayed.
-        // Import new icons in /once-ui/icons.ts
         {
             name: 'GitHub',
             icon: 'github',
@@ -30,12 +28,7 @@ const createI18nContent = (t) => {
         {
             name: 'LinkedIn',
             icon: 'linkedin',
-            link: 'https://www.linkedin.com/ln/msibrahim/',
-        },
-        {
-            name: 'X',
-            icon: 'x',
-            link: '',
+            link: 'https://www.linkedin.com/in/msibrahim/',
         },
         {
             name: 'Email',
@@ -58,7 +51,7 @@ const createI18nContent = (t) => {
         description: t("about.description", {name: person.name, role: person.role, location: person.location}),
         tableOfContent: {
             display: true,
-            subItems: true
+            subItems: false
         },
         avatar: {
             display: true
@@ -73,79 +66,52 @@ const createI18nContent = (t) => {
             description: <>{t("about.intro.description")}</>
         },
         work: {
-            display: true, // set to false to hide this section
+            display: true,
             title: t("about.work.title"),
             experiences: [
                 {
-                    company: 'FLY',
-                    timeframe: t("about.work.experiences.FLY.timeframe"),
-                    role: t("about.work.experiences.FLY.role"),
-                    achievements: t("about.work.experiences.FLY.achievements").split(";"),
-                    images: [ // optional: leave the array empty if you don't want to display images
-                        {
-                            src: '/images/projects/project-01/cover-01.jpg',
-                            alt: 'Once UI Project',
-                            width: 16,
-                            height: 9
-                        }
-                    ]
+                    company: 'YARE',
+                    timeframe: t("about.work.experiences.YARE.timeframe"),
+                    role: t("about.work.experiences.YARE.role"),
+                    achievements: t("about.work.experiences.YARE.achievements").split(";"),
+                    images: []
                 },
                 {
-                    company: 'Creativ3',
-                    timeframe: t("about.work.experiences.Creativ3.timeframe"),
-                    role: t("about.work.experiences.Creativ3.role"),
-                    achievements: t("about.work.experiences.Creativ3.achievements").split(";"),
-                    images: [ ]
+                    company: 'Northino',
+                    timeframe: t("about.work.experiences.Northino.timeframe"),
+                    role: t("about.work.experiences.Northino.role"),
+                    achievements: t("about.work.experiences.Northino.achievements").split(";"),
+                    images: []
                 }
             ]
         },
         studies: {
-            display: true, // set to false to hide this section
-            title: 'Studies',
+            display: true,
+            title: t("about.studies.title"),
             institutions: [
                 {
-                    name: 'Al-Qalam University, Katsina',
-                    description: <>{t(`about.studies.institutions.University of Jakarta.description`)}</>,
+                    name: 'Iconic Open University',
+                    description: <>{t("about.studies.institutions.Iconic Open University.description")}</>,
                 },
                 {
-                    name: 'Build the Future',
-                    description: <>{t("about.studies.institutions.Build the Future.description")}</>,
+                    name: 'Al-Qalam University, Katsina',
+                    description: <>{t("about.studies.institutions.Al-Qalam University, Katsina.description")}</>,
                 }
             ]
         },
         technical: {
-            display: true, // set to false to hide this section
+            display: true,
             title: t("about.technical.title"),
             skills: [
                 {
-                    title: 'Figma',
-                    description: <>{t("about.technical.skills.Figma.description")}</>,
-                    images: [
-                        {
-                            src: '/images/projects/project-01/cover-02.jpg',
-                            alt: 'Project image',
-                            width: 16,
-                            height: 9
-                        },
-                        {
-                            src: '/images/projects/project-01/cover-03.jpg',
-                            alt: 'Project image',
-                            width: 16,
-                            height: 9
-                        },
-                    ]
+                    title: 'Backend Engineering',
+                    description: <>{t("about.technical.skills.Backend.description")}</>,
+                    images: []
                 },
                 {
-                    title: 'Next.js',
-                    description: <>{t("about.technical.skills.Nextjs.description")}</>, // "." not accepted in next-intl namespace
-                    images: [
-                        {
-                            src: '/images/projects/project-01/cover-04.jpg',
-                            alt: 'Project image',
-                            width: 16,
-                            height: 9
-                        },
-                    ]
+                    title: 'Cloud Infrastructure',
+                    description: <>{t("about.technical.skills.Cloud.description")}</>,
+                    images: []
                 }
             ]
         }
@@ -155,96 +121,36 @@ const createI18nContent = (t) => {
         label: t("blog.label"),
         title: t("blog.title"),
         description: t("blog.description", {name: person.name})
-        // Create new blog posts by adding a new .mdx file to app/blog/posts
-        // All posts will be listed on the /blog route
     }
 
     const work = {
         label: t("work.label"),
         title: t("work.title"),
         description: t("work.description", {name: person.name})
-        // Create new project pages by adding a new .mdx file to app/blog/posts
-        // All projects will be listed on the /home and /work routes
     }
 
     const gallery = {
         label: t("gallery.label"),
         title: t("gallery.title"),
         description: t("gallery.description", {name: person.name}),
-        // Images from https://pexels.com
         images: [
-            {
-                src: '/images/gallery/img-01.jpg',
-                alt: 'image',
-                orientation: 'vertical'
-            },
-            {
-                src: '/images/gallery/img-02.jpg',
-                alt: 'image',
-                orientation: 'horizontal'
-            },
-            { 
-                src: '/images/gallery/img-03.jpg',
-                alt: 'image',
-                orientation: 'vertical'
-            },
-            { 
-                src: '/images/gallery/img-04.jpg',
-                alt: 'image',
-                orientation: 'horizontal'
-            },
-            {
-                src: '/images/gallery/img-05.jpg',
-                alt: 'image',
-                orientation: 'horizontal'
-            },
-            {
-                src: '/images/gallery/img-06.jpg',
-                alt: 'image',
-                orientation: 'vertical'
-            },
-            {
-                src: '/images/gallery/img-07.jpg',
-                alt: 'image',
-                orientation: 'horizontal'
-            },
-            {
-                src: '/images/gallery/img-08.jpg',
-                alt: 'image',
-                orientation: 'vertical'
-            },
-            {
-                src: '/images/gallery/img-09.jpg',
-                alt: 'image',
-                orientation: 'horizontal'
-            },
-            {
-                src: '/images/gallery/img-10.jpg',
-                alt: 'image',
-                orientation: 'horizontal'
-            },
-            { 
-                src: '/images/gallery/img-11.jpg',
-                alt: 'image',
-                orientation: 'vertical'
-            },
-            {
-                src: '/images/gallery/img-12.jpg',
-                alt: 'image',
-                orientation: 'horizontal'
-            },
-            {
-                src: '/images/gallery/img-13.jpg',
-                alt: 'image',
-                orientation: 'horizontal'
-            },
-            { 
-                src: '/images/gallery/img-14.jpg',
-                alt: 'image',
-                orientation: 'horizontal'
-            },
+            { src: '/images/gallery/img-01.jpg', alt: 'image', orientation: 'vertical' },
+            { src: '/images/gallery/img-02.jpg', alt: 'image', orientation: 'horizontal' },
+            { src: '/images/gallery/img-03.jpg', alt: 'image', orientation: 'vertical' },
+            { src: '/images/gallery/img-04.jpg', alt: 'image', orientation: 'horizontal' },
+            { src: '/images/gallery/img-05.jpg', alt: 'image', orientation: 'horizontal' },
+            { src: '/images/gallery/img-06.jpg', alt: 'image', orientation: 'vertical' },
+            { src: '/images/gallery/img-07.jpg', alt: 'image', orientation: 'horizontal' },
+            { src: '/images/gallery/img-08.jpg', alt: 'image', orientation: 'vertical' },
+            { src: '/images/gallery/img-09.jpg', alt: 'image', orientation: 'horizontal' },
+            { src: '/images/gallery/img-10.jpg', alt: 'image', orientation: 'horizontal' },
+            { src: '/images/gallery/img-11.jpg', alt: 'image', orientation: 'vertical' },
+            { src: '/images/gallery/img-12.jpg', alt: 'image', orientation: 'horizontal' },
+            { src: '/images/gallery/img-13.jpg', alt: 'image', orientation: 'horizontal' },
+            { src: '/images/gallery/img-14.jpg', alt: 'image', orientation: 'horizontal' },
         ]
     }
+
     return {
         person,
         social,

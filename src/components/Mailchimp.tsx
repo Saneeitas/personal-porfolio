@@ -1,7 +1,7 @@
 "use client";
 
 import { mailchimp } from '@/app/resources'
-import { Button, Flex, Heading, Input, Text, Background } from '@/once-ui/components';
+import { Button, Flex, Heading, Input, Text, Background, SmartLink } from '@/once-ui/components';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
@@ -30,10 +30,7 @@ export const Mailchimp = (
     const t = useTranslations();
 
     const validateEmail = (email: string): boolean => {
-        if (email === '') {
-            return true;
-        }
-
+        if (email === '') return true;
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return emailPattern.test(email);
     };
@@ -41,7 +38,6 @@ export const Mailchimp = (
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
         setEmail(value);
-
         if (!validateEmail(value)) {
             setError('Please enter a valid email address.');
         } else {
@@ -62,7 +58,7 @@ export const Mailchimp = (
         <Flex
             style={{overflow: 'hidden'}}
             position="relative"
-            fillWidth padding="xl"  radius="l" marginBottom="m"
+            fillWidth padding="xl" radius="l" marginBottom="m"
             direction="column" alignItems="center" align="center"
             background="surface" border="neutral-medium" borderStyle="solid-1">
             <Background
@@ -86,6 +82,16 @@ export const Mailchimp = (
                 onBackground="neutral-medium">
                 {newsletter.description}
             </Text>
+            {/* Primary: subscribe via LinkedIn newsletter */}
+            <Flex style={{position: 'relative'}} gap="12" wrap justifyContent="center" marginBottom="m">
+                <Button
+                    href="https://www.linkedin.com/newsletters/7316211411997650946/"
+                    size="m"
+                    variant="primary">
+                    Subscribe on LinkedIn →
+                </Button>
+            </Flex>
+            {/* Secondary: email subscription via Mailchimp */}
             <form
                 style={{
                     width: '100%',
@@ -104,7 +110,7 @@ export const Mailchimp = (
                         id="mce-EMAIL"
                         name="EMAIL"
                         type="email"
-                        label="Email"
+                        label="Or enter your email"
                         required
                         onChange={(e) => {
                             if (error) {
@@ -126,12 +132,12 @@ export const Mailchimp = (
                         <input type="text" readOnly name="b_c1a5a210340eb6c7bff33b2ba_0462d244aa" tabIndex={-1} value=""/>
                     </div>
                     <div className="clear">
-                        <Flex
-                            height="48" alignItems="center">
+                        <Flex height="48" alignItems="center">
                             <Button
                                 id="mc-embedded-subscribe"
                                 value="Subscribe"
                                 size="m"
+                                variant="secondary"
                                 fillWidth>
                                 {t("newsletter.button")}
                             </Button>
