@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import { formatDate, type Entry } from "@/lib/content";
 import { Mdx } from "./mdx";
+import { JsonLd, breadcrumbs, ids } from "@/lib/seo";
 
 export function Article({
   entry,
@@ -18,20 +19,32 @@ export function Article({
 }) {
   const { metadata } = entry;
   const path = `${back.href}/${entry.slug}`;
+  const url = `${site.url}${path}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": type,
     headline: metadata.title,
-    datePublished: metadata.publishedAt,
     description: metadata.summary,
-    url: `${site.url}${path}`,
-    image: `${site.url}${path}/opengraph-image`,
-    author: { "@type": "Person", name: site.name, url: site.url },
+    datePublished: metadata.publishedAt,
+    dateModified: metadata.publishedAt,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    image: `${url}/opengraph-image`,
+    inLanguage: "en",
+    author: { "@id": ids.person, "@type": "Person", name: site.name, url: site.url },
+    publisher: { "@id": ids.person },
+    ...(metadata.tag ? { keywords: metadata.tag } : {}),
   };
+  const crumbs = breadcrumbs([
+    { name: "Home", path: "/" },
+    { name: back.label, path: back.href },
+    { name: metadata.title, path },
+  ]);
 
   return (
     <article className="mx-auto max-w-5xl px-4 pt-12 sm:px-6 sm:pt-20">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={crumbs} />
       <div className="mx-auto max-w-2xl">
         <Link href={back.href} className="text-sm text-muted transition-colors hover:text-fg">
           ← {back.label}

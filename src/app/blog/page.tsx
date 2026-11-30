@@ -5,12 +5,14 @@ import { getEditions } from "@/lib/newsletter";
 import { PostList } from "@/components/post-list";
 import { EditionGrid, SubscribeButton } from "@/components/newsletter";
 import { ButtonLink, Section } from "@/components/ui";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Writing",
-  description: `${newsletter.name}: ${newsletter.description} Plus essays by ${site.name}.`,
-  alternates: { canonical: "/blog" },
-};
+  description:
+    "Code Currents, a weekly newsletter on software, cloud, security and AI by Muhammad Sani Ibrahim, plus essays on engineering and leadership.",
+  path: "/blog",
+});
 
 export default function Blog() {
   const posts = getPosts();

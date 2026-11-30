@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -21,6 +22,9 @@ import { Pipeline } from "@/components/pipeline";
 import { ButtonLink, Section } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
 import { SwipeRow } from "@/components/swipe-row";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({ description: site.description, path: "/" });
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured).slice(0, 6);
@@ -54,6 +58,7 @@ export default function Home() {
             className="animate-in mt-10 text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl"
             style={{ animationDelay: "80ms" }}
           >
+            <span className="sr-only">{site.name}, </span>
             {site.title}. <span className="text-muted">{site.tagline}</span>
           </h1>
 

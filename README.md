@@ -74,3 +74,13 @@ npm run build
 ```
 
 LinkedIn only shows the most recent editions publicly, so add older ones to `newsletter.json` by hand. Hand edits (a full title, a date) are never overwritten by the sync.
+
+## SEO & Google Search Console
+
+The site's canonical domain is `https://www.saneeitas.com` (`site.url` in `src/content/site.ts`). Every page sets its own title, description, canonical URL and Open Graph image; structured data (Person, WebSite, ProfilePage, BlogPosting, BreadcrumbList) lives in `src/lib/seo.tsx`.
+
+1. In Vercel → Domains, keep `saneeitas.com` redirecting to `www.saneeitas.com`, and make that redirect permanent (308).
+2. In Google Search Console, add a **Domain** property for `saneeitas.com` and verify it with the DNS TXT record Google gives you (add it in Vercel → Domains → DNS records). This covers both `www` and the bare domain.
+   Alternatively use a **URL-prefix** property with the HTML tag method: set `GOOGLE_SITE_VERIFICATION` in Vercel's environment variables to the tag's `content` value and redeploy.
+3. Submit `https://www.saneeitas.com/sitemap.xml` under Sitemaps.
+4. Use URL Inspection → Request indexing for `/`, `/about`, `/work` and `/blog`.

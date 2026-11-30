@@ -4,7 +4,7 @@
  */
 
 export const site = {
-  url: "https://saneeitas.com",
+  url: "https://www.saneeitas.com",
   name: "Muhammad Sani Ibrahim",
   shortName: "Muhammad",
   handle: "sanee-itas",
@@ -20,7 +20,7 @@ export const site = {
   /** Drop a PDF at public/resume.pdf and the "Download résumé" buttons appear automatically. */
   resume: "/resume.pdf",
   description:
-    "Muhammad Sani Ibrahim is Co-Founder & CTO at YARE and a DevSecOps Engineer at Techsion, building secure, scalable systems across software, cloud and AI, with a focus on cloud security, DevSecOps and AI security.",
+    "Muhammad Sani Ibrahim (Saneeitas): CTO at YARE and DevSecOps Engineer building secure, scalable systems in cloud security, DevSecOps and AI security.",
   // Set `available` to false to hide the "open to" badge on the home page.
   availability: {
     available: true,

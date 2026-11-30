@@ -4,6 +4,7 @@ import { projects } from "@/content/site";
 import { getCaseStudies, getCaseStudy } from "@/lib/content";
 import { Article } from "@/components/article";
 import { SitePreview } from "@/components/site-preview";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,12 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = getCaseStudy((await params).slug);
   if (!entry) return {};
   const { title, summary, publishedAt } = entry.metadata;
-  return {
-    title,
-    description: summary,
-    alternates: { canonical: `/work/${entry.slug}` },
-    openGraph: { type: "article", title, description: summary, publishedTime: publishedAt },
-  };
+  return pageMetadata({ title, description: summary, path: `/work/${entry.slug}`, type: "article", publishedTime: publishedAt });
 }
 
 export default async function CaseStudy({ params }: Props) {

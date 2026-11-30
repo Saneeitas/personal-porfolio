@@ -6,12 +6,14 @@ import { ProjectCard } from "@/components/project-card";
 import { SecurityCard } from "@/components/security-card";
 import { StoreLinks } from "@/components/store-links";
 import { Section } from "@/components/ui";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Work",
-  description: `Products, platforms, cloud security and AI security projects by ${site.name}.`,
-  alternates: { canonical: "/work" },
-};
+  description:
+    "Products, mobile apps and security engineering by Muhammad Sani Ibrahim: live previews of 20 platforms plus cloud security, DevSecOps and AI security projects.",
+  path: "/work",
+});
 
 export default function Work() {
   const caseStudies = getCaseStudies();

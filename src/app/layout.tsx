@@ -3,7 +3,8 @@ import { Geist, Geist_Mono, Urbanist } from "next/font/google";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { themeScript } from "@/components/theme-toggle";
-import { site, socials } from "@/content/site";
+import { site } from "@/content/site";
+import { JsonLd, siteGraph } from "@/lib/seo";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
@@ -18,22 +19,16 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: site.url,
-    siteName: site.name,
-    title: `${site.name} | ${site.title}`,
-    description: site.description,
-  },
-  twitter: { card: "summary_large_image" },
-  alternates: {
-    canonical: "/",
-    types: { "application/rss+xml": `${site.url}/rss.xml` },
-  },
-  robots: { index: true, follow: true },
+  publisher: site.name,
+  // Canonical URLs are set per page (see pageMetadata), so pages such as the
+  // 404 never inherit the home page's canonical.
+  alternates: { types: { "application/rss+xml": `${site.url}/rss.xml` } },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  // Google Search Console "HTML tag" verification: set GOOGLE_SITE_VERIFICATION in Vercel.
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -43,22 +38,6 @@ export const viewport: Viewport = {
   ],
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: site.url,
-  image: `${site.url}${site.avatar}`,
-  jobTitle: site.title,
-  worksFor: [
-    { "@type": "Organization", name: "YARE" },
-    { "@type": "Organization", name: "Techsion" },
-  ],
-  address: { "@type": "PostalAddress", addressLocality: "Kano", addressCountry: "NG" },
-  knowsAbout: ["Software Engineering", "Cloud Security", "DevSecOps", "AI Security", "System Architecture"],
-  sameAs: socials.map((s) => s.href),
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable}`} suppressHydrationWarning>
@@ -66,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col font-sans">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <JsonLd data={siteGraph()} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-fg focus:px-3 focus:py-2 focus:text-bg"

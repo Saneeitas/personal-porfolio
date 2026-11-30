@@ -30,7 +30,7 @@ export function EditionCard({ e, priority }: { e: EditionView; priority?: boolea
         {e.cover ? (
           <Image
             src={e.cover}
-            alt=""
+            alt={`Cover image for ${e.headline.replace(/…$/, "")}`}
             fill
             sizes="(min-width: 768px) 30vw, 100vw"
             priority={priority}

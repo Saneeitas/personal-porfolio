@@ -13,13 +13,16 @@ import {
   timeline,
 } from "@/content/site";
 import { resumeHref } from "@/lib/resume";
+import { JsonLd, breadcrumbs, ids, pageMetadata } from "@/lib/seo";
 import { ButtonLink, Section, Tag } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: `About ${site.name}, ${site.title}. Background, experience, education and skills.`,
-  alternates: { canonical: "/about" },
-};
+  description:
+    "About Muhammad Sani Ibrahim, CTO and DevSecOps engineer from Kano, Nigeria: experience, CCSE and ISO/IEC 27001 & 42001 certifications, and skills.",
+  path: "/about",
+  type: "profile",
+});
 
 export default function About() {
   const resume = resumeHref();
@@ -27,6 +30,16 @@ export default function About() {
   const otherCerts = certifications.filter((c) => !c.headline);
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-24 px-4 pt-16 sm:px-6 sm:pt-24">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: `${site.url}/about`,
+          name: `About ${site.name}`,
+          mainEntity: { "@id": ids.person },
+        }}
+      />
+      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
       {/* ── Intro ── */}
       <section className="grid gap-12 md:grid-cols-[1fr_280px] md:gap-16">
         <div className="animate-in">
