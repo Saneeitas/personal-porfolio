@@ -1,0 +1,55 @@
+[
+  {
+    "edition": 34,
+    "title": "Cloud Security Journey #34: Building a Highly Available, Scalable Web Application on AWS",
+    "publishedAt": "2026-11-19",
+    "url": "https://www.linkedin.com/pulse/cloud-security-journey-34-building-highly-available-web-sani-ibrahim-cnmpe",
+    "cover": "/images/newsletter/cloud-security-journey-34-building-highly-available-web-sani-ibrahim-cnmpe.jpg"
+  },
+  {
+    "edition": 33,
+    "title": "Cloud Security Journey #33: Building Microservices and a CI/CD Pipeline with AWS",
+    "publishedAt": "2026-10-19",
+    "url": "https://www.linkedin.com/pulse/cloud-security-journey-33-building-microservices-cicd-sani-ibrahim-1hf3e",
+    "cover": "/images/newsletter/cloud-security-journey-33-building-microservices-cicd-sani-ibrahim-1hf3e.jpg"
+  },
+  {
+    "edition": 32,
+    "title": "Cloud Security Journey #32: Automating Security Incident Remediation with AWS…",
+    "publishedAt": "2026-10-08",
+    "url": "https://www.linkedin.com/pulse/cloud-security-journey-32-automating-incident-aws-sani-ibrahim-e4kae",
+    "cover": "/images/newsletter/cloud-security-journey-32-automating-incident-aws-sani-ibrahim-e4kae.jpg"
+  },
+  {
+    "edition": 31,
+    "title": "Cloud Security Journey #31: Implementing CloudFront for Caching and Application…",
+    "publishedAt": "2026-09-15",
+    "url": "https://www.linkedin.com/pulse/cloud-security-journey-31-implementing-cloudfront-sani-ibrahim-0vwaf",
+    "cover": "/images/newsletter/cloud-security-journey-31-implementing-cloudfront-sani-ibrahim-0vwaf.jpg"
+  },
+  {
+    "edition": 30,
+    "title": "Cloud Security Journey #30: Running Containers on Managed AWS Services",
+    "publishedAt": "2026-09-11",
+    "url": "https://www.linkedin.com/pulse/cloud-security-journey-30-running-containers-managed-aws-muhammad-7zaye",
+    "cover": "/images/newsletter/cloud-security-journey-30-running-containers-managed-aws-muhammad-7zaye.jpg"
+  },
+  {
+    "edition": 29,
+    "title": "Cloud Security Journey #29: Building Hybrid Storage with AWS Storage Gateway",
+    "url": "https://www.linkedin.com/pulse/cloud-security-journey-29-building-hybrid-storage-aws-sani-ibrahim-hphte",
+    "cover": "/images/newsletter/cloud-security-journey-29-building-hybrid-storage-aws-sani-ibrahim-hphte.jpg"
+  },
+  {
+    "edition": 28,
+    "title": "Cloud Security Journey #28: Implementing a Serverless Architecture on AWS",
+    "url": "https://www.linkedin.com/pulse/cloud-security-journey-28-implementing-serverless-aws-sani-ibrahim-let6e",
+    "cover": "/images/newsletter/cloud-security-journey-28-implementing-serverless-aws-sani-ibrahim-let6e.jpg"
+  },
+  {
+    "edition": 27,
+    "title": "Cloud Security Journey #27: Building Decoupled Applications with Amazon SQS and SNS",
+    "url": "https://www.linkedin.com/pulse/cloud-security-journey-27-building-decoupled-amazon-sqs-sani-ibrahim-isgze",
+    "cover": "/images/newsletter/cloud-security-journey-27-building-decoupled-amazon-sqs-sani-ibrahim-isgze.jpg"
+  }
+]
