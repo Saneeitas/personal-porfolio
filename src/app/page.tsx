@@ -20,6 +20,7 @@ import { TerminalCard } from "@/components/terminal-card";
 import { Pipeline } from "@/components/pipeline";
 import { ButtonLink, Section } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
+import { SwipeRow } from "@/components/swipe-row";
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured).slice(0, 6);
@@ -137,11 +138,11 @@ export default function Home() {
 
       {/* ── Selected work ── */}
       <Section eyebrow="Selected work" title="Products I've built and shipped" action={{ href: "/work", label: "All work" }}>
-        <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+        <SwipeRow label="Selected work">
           {featured.map((p, i) => (
             <ProjectCard key={p.url} project={p} priority={i < 2} />
           ))}
-        </div>
+        </SwipeRow>
       </Section>
 
       {/* ── Security engineering ── */}

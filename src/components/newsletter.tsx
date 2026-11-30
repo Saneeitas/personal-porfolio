@@ -2,6 +2,7 @@ import Image from "next/image";
 import { newsletter } from "@/content/site";
 import { formatDate } from "@/lib/content";
 import type { EditionView } from "@/lib/newsletter";
+import { SwipeRow } from "./swipe-row";
 
 /** Subscribe button, in brand monochrome (LinkedIn's blue would clash with the brand). */
 export function SubscribeButton({ variant = "primary" }: { variant?: "primary" | "secondary" }) {
@@ -61,13 +62,14 @@ export function EditionCard({ e, priority }: { e: EditionView; priority?: boolea
   );
 }
 
+/** Swipeable row on phones, 2–3 column grid on larger screens. */
 export function EditionGrid({ editions, priority = 0 }: { editions: EditionView[]; priority?: number }) {
   return (
-    <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <SwipeRow label={`${newsletter.name} editions`} cols={3}>
       {editions.map((e, i) => (
         <EditionCard key={e.url} e={e} priority={i < priority} />
       ))}
-    </div>
+    </SwipeRow>
   );
 }
 
