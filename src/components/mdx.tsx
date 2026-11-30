@@ -1,152 +1,61 @@
-import { MDXRemote, MDXRemoteProps } from 'next-mdx-remote/rsc';
-import React, { ReactNode } from 'react';
+import Link from "next/link";
+import type { ComponentProps, ReactNode } from "react";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { highlight } from "sugar-high";
 
-import { SmartImage, SmartLink, Text } from '@/once-ui/components';
-import { CodeBlock } from '@/once-ui/modules';
-import { HeadingLink } from '@/components';
-
-import { TextProps } from '@/once-ui/interfaces';
-import { SmartImageProps } from '@/once-ui/components/SmartImage';
-
-type TableProps = {
-    data: {
-        headers: string[];
-        rows: string[][];
-    };
-};
-
-function Table({ data }: TableProps) {
-    const headers = data.headers.map((header, index) => (
-        <th key={index}>{header}</th>
-    ));
-    const rows = data.rows.map((row, index) => (
-        <tr key={index}>
-        {row.map((cell, cellIndex) => (
-            <td key={cellIndex}>{cell}</td>
-        ))}
-        </tr>
-    ));
-
-    return (
-        <table>
-            <thead>
-                <tr>{headers}</tr>
-            </thead>
-            <tbody>{rows}</tbody>
-        </table>
-    );
+function slugify(children: ReactNode) {
+  return String(children)
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "-and-")
+    .replace(/[^\w\s-]/g, "")
+    .replace(/[\s_]+/g, "-")
+    .replace(/-+/g, "-");
 }
 
-type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-    href: string;
-    children: ReactNode;
-};
-
-function CustomLink({ href, children, ...props }: CustomLinkProps) {
-    if (href.startsWith('/')) {
-        return (
-            <SmartLink href={href} {...props}>
-                {children}
-            </SmartLink>
-        );
-    }
-
-    if (href.startsWith('#')) {
-        return <a href={href} {...props}>{children}</a>;
-    }
-
+function heading(level: 2 | 3 | 4) {
+  const Tag = `h${level}` as const;
+  function H({ children }: { children?: ReactNode }) {
+    const id = slugify(children);
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
-            {children}
+      <Tag id={id} className="group scroll-mt-20">
+        <a href={`#${id}`} className="no-underline">
+          {children}
+          <span className="ml-2 text-subtle opacity-0 transition-opacity group-hover:opacity-100" aria-hidden>
+            #
+          </span>
         </a>
+      </Tag>
     );
+  }
+  H.displayName = `H${level}`;
+  return H;
 }
 
-function createImage({ alt, src, ...props }: SmartImageProps & { src: string }) {
-    if (!src) {
-        console.error("SmartImage requires a valid 'src' property.");
-        return null;
-    }
-
-    return (
-        <SmartImage
-            className="my-20"
-            enlarge
-            radius="m"
-            aspectRatio="16 / 9"
-            alt={alt}
-            src={src}
-            {...props}/>
-        )
+function A({ href = "", ...props }: ComponentProps<"a">) {
+  if (href.startsWith("/")) return <Link href={href} {...props} />;
+  if (href.startsWith("#")) return <a href={href} {...props} />;
+  return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;
 }
 
-function slugify(str: string): string {
-    return str
-        .toString()
-        .toLowerCase()
-        .trim() // Remove whitespace from both ends of a string
-        .replace(/\s+/g, '-') // Replace spaces with -
-        .replace(/&/g, '-and-') // Replace & with 'and'
-        .replace(/[^\w\-]+/g, '') // Remove all non-word characters except for -
-        .replace(/\-\-+/g, '-') // Replace multiple - with single -
+function Code({ children, className, ...props }: ComponentProps<"code">) {
+  // Only highlight fenced code blocks (they carry a language-* class).
+  if (!className || typeof children !== "string") return <code {...props}>{children}</code>;
+  return <code className={className} dangerouslySetInnerHTML={{ __html: highlight(children) }} {...props} />;
 }
-
-function createHeading(level: 1 | 2 | 3 | 4 | 5 | 6) {
-    const CustomHeading = ({ children, ...props }: TextProps) => {
-    const slug = slugify(children as string);
-        return (
-            <HeadingLink
-                style={{marginTop: 'var(--static-space-24)', marginBottom: 'var(--static-space-12)'}}
-                level={level}
-                id={slug}
-                {...props}>
-                {children}
-            </HeadingLink>
-        );
-    };
-  
-    CustomHeading.displayName = `Heading${level}`;
-  
-    return CustomHeading;
-}
-
-function createParagraph({ children }: TextProps) {
-    return (
-        <Text style={{lineHeight: '150%'}}
-            variant="body-default-m"
-            onBackground="neutral-medium"
-            marginTop="8"
-            marginBottom="12">
-            {children}
-        </Text>
-    );
-};
 
 const components = {
-    p: createParagraph as any,
-    h1: createHeading(1) as any,
-    h2: createHeading(2) as any,
-    h3: createHeading(3) as any,
-    h4: createHeading(4) as any,
-    h5: createHeading(5) as any,
-    h6: createHeading(6) as any,
-    img: createImage as any,
-    a: CustomLink as any,
-    Table,
-    CodeBlock
+  h2: heading(2),
+  h3: heading(3),
+  h4: heading(4),
+  a: A,
+  code: Code,
 };
 
-type CustomMDXProps = MDXRemoteProps & {
-    components?: typeof components;
-};
-
-export function CustomMDX(props: CustomMDXProps) {
-    
-    return (
-        // @ts-ignore: Suppressing type error for MDXRemote usage
-        <MDXRemote
-            {...props}
-            components={{ ...components, ...(props.components || {}) }}
-        />
-    );
+export function Mdx({ source }: { source: string }) {
+  return (
+    <div className="prose max-w-none prose-neutral prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-2xl prose-h3:text-lg prose-img:rounded-xl">
+      <MDXRemote source={source} components={components} />
+    </div>
+  );
 }

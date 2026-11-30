@@ -1,0 +1,62 @@
+---
+title: "Pailot: Decentralized Logistics with Crypto Payments"
+publishedAt: "2024-02-01"
+summary: "Backend engineering for a decentralized logistics platform integrating Pi Network cryptocurrency payments, escrow-based trust, and optimized database infrastructure."
+team:
+  - name: "Muhammad Sani Ibrahim"
+    role: "Backend Engineer"
+    avatar: "/images/headshot.jpeg"
+    linkedIn: "https://www.linkedin.com/in/msibrahim/"
+---
+
+## Overview
+
+Pailot is a decentralized logistics platform that enables peer-to-peer delivery services with Pi Network cryptocurrency as the payment rail. I joined as Backend Engineer to build and optimize the server-side infrastructure powering the platform.
+
+## Technical Contributions
+
+### Pi Network Payment Integration
+
+Integrated Pi Network's payment SDK into the backend, implementing a full payment lifecycle:
+
+1. Payment initiation and ID generation
+2. On-chain verification via Pi's API
+3. Escrow management: funds held until delivery confirmation
+4. Automated release on successful delivery
+5. Dispute resolution queue for edge cases
+
+The integration uses a webhook + async job queue pattern to handle the non-deterministic timing of blockchain confirmations without blocking API responses.
+
+### Escrow-Based Trust System
+
+In a decentralized logistics model, trust must be encoded into the system. We implemented an escrow mechanism where:
+- Payments are locked on initiation
+- Release is triggered only when both parties confirm delivery
+- Disputes route to a human review queue
+
+This eliminated the need for a centralized intermediary while maintaining accountability.
+
+### Database Optimization
+
+Identified and resolved connection pool exhaustion under load, a critical issue that was causing intermittent failures during peak usage. Key changes:
+
+- Migrated from per-request connections to a properly configured pg-pool
+- Tuned pool size relative to Postgres `max_connections`
+- Added connection timeout and idle timeout configuration
+
+Result: eliminated connection exhaustion errors, improved p99 API latency by ~30%.
+
+### API Design
+
+Designed and implemented RESTful API endpoints for core logistics operations:
+- Order creation, tracking, and status updates
+- Driver assignment and routing
+- Payment status and history
+- Delivery confirmation flows
+
+## Stack
+
+**Backend**: Node.js, Express.js, PostgreSQL, Redis  
+**Payments**: Pi Network SDK  
+**Infrastructure**: Docker, cloud deployment  
+**Patterns**: Job queues, webhooks, state machines, escrow logic
